@@ -244,40 +244,7 @@ export default function SearchBar() {
             </TabsContent>
 
             <TabsContent value="arac">
-              <form className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                <div className="lg:col-span-2">
-                  <label className="block text-xs font-semibold text-slate-700">
-                    Lokasyon
-                  </label>
-                  <input
-                    className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                    placeholder="Şehir / Ofis"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700">
-                    Alış Tarihi
-                  </label>
-                  <input
-                    type="datetime-local"
-                    className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700">
-                    Teslim Tarihi
-                  </label>
-                  <input
-                    type="datetime-local"
-                    className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                  />
-                </div>
-                <div className="flex items-end">
-                  <button className="btn btn-primary h-11 w-full" type="submit">
-                    Ara
-                  </button>
-                </div>
-              </form>
+              <AracForm />
             </TabsContent>
 
             <TabsContent value="otel">
