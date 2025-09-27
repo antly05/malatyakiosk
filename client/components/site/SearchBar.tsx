@@ -421,3 +421,77 @@ export default function SearchBar() {
     </div>
   );
 }
+
+function AracForm() {
+  const navigate = useNavigate();
+  const [dropDifferent, setDropDifferent] = useState(false);
+  const pickupRef = useRef<HTMLInputElement>(null);
+  const dropoffRef = useRef<HTMLInputElement>(null);
+  const pickupAtRef = useRef<HTMLInputElement>(null);
+  const returnAtRef = useRef<HTMLInputElement>(null);
+
+  return (
+    <form
+      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const pickup = pickupRef.current?.value?.trim() || "";
+        if (!pickup) return;
+        const dropoff = dropDifferent ? dropoffRef.current?.value?.trim() || "" : "";
+        const pickupAt = pickupAtRef.current?.value || new Date().toISOString().slice(0, 16);
+        const returnAt = returnAtRef.current?.value || new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 16);
+        const params = new URLSearchParams({ pickup, pickupAt, returnAt });
+        if (dropDifferent && dropoff) params.set("dropoff", dropoff);
+        navigate(`/arac-kiralama?${params.toString()}`);
+      }}
+    >
+      <div className="lg:col-span-2">
+        <label className="block text-xs font-semibold text-slate-700">Alınış Lokasyonu</label>
+        <input
+          ref={pickupRef}
+          className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          placeholder="Şehir / Ofis"
+          required
+        />
+        <label className="mt-2 flex items-center gap-2 text-xs text-slate-700">
+          <Checkbox checked={dropDifferent} onCheckedChange={(v) => setDropDifferent(Boolean(v))} />
+          Farklı yerde bırakmak istiyorum
+        </label>
+      </div>
+
+      {dropDifferent && (
+        <div className="lg:col-span-2">
+          <label className="block text-xs font-semibold text-slate-700">Bırakılış Lokasyonu</label>
+          <input
+            ref={dropoffRef}
+            className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            placeholder="Şehir / Ofis"
+            required
+          />
+        </div>
+      )}
+
+      <div>
+        <label className="block text-xs font-semibold text-slate-700">Alış Tarihi</label>
+        <input
+          ref={pickupAtRef}
+          type="datetime-local"
+          className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          defaultValue={new Date().toISOString().slice(0, 16)}
+        />
+      </div>
+      <div>
+        <label className="block text-xs font-semibold text-slate-700">Teslim Tarihi</label>
+        <input
+          ref={returnAtRef}
+          type="datetime-local"
+          className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          defaultValue={new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 16)}
+        />
+      </div>
+      <div className="flex items-end">
+        <button className="btn btn-primary h-11 w-full" type="submit">Ara</button>
+      </div>
+    </form>
+  );
+}
