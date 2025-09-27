@@ -88,6 +88,18 @@ export default function CarRentalCheckout() {
               </div>
             </CardContent>
           </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Kiralama Şartları</CardTitle>
+            </CardHeader>
+            <CardContent className="text-xs space-y-2 text-slate-600">
+              <p>• Sürücü yaşı en az 21 ve en az 1 yıllık geçerli ehliyet zorunludur.</p>
+              <p>• Yakıt, HGS/OGS, Otopark ve Trafik cezaları kiralayana aittir.</p>
+              <p>• Gecikmelerde günlük ücret üzerinden ek ücret uygulanır.</p>
+              <p>• Rezervasyon iptal/iade koşulları paket seçimine göre değişebilir.</p>
+            </CardContent>
+          </Card>
         </aside>
 
         <main className="space-y-6">
