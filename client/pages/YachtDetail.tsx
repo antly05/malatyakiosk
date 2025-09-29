@@ -4,7 +4,7 @@ import { YACHTS } from "@/lib/yachts";
 import { useYachtRental } from "@/context/YachtRentalContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import ExtrasModal from "@/components/yacht/ExtrasModal";
 import ReservationModal from "@/components/yacht/ReservationModal";
 import { Input } from "@/components/ui/input";
