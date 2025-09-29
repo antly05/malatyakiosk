@@ -20,6 +20,9 @@ import CarRentalList from "./pages/CarRentalList";
 import CarRentalDetail from "./pages/CarRentalDetail";
 import CarRentalCheckout from "./pages/CarRentalCheckout";
 import CarRentalConfirmation from "./pages/CarRentalConfirmation";
+import { YachtRentalProvider } from "@/context/YachtRentalContext";
+import YachtList from "./pages/YachtList";
+import YachtDetail from "./pages/YachtDetail";
 
 const queryClient = new QueryClient();
 
@@ -29,25 +32,29 @@ const App = () => (
       <Toaster />
       <Sonner />
       <CarRentalProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route path="/" element={<Index />} />
-              <Route path="/destinations" element={<Destinations />} />
-              <Route path="/tours" element={<Tours />} />
-              <Route path="/tours/:id" element={<TourDetail />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/transfer-sonuclar" element={<TransferResults />} />
-              <Route path="/arac-kiralama" element={<CarRentalList />} />
-              <Route path="/arac-kiralama/arac/:id" element={<CarRentalDetail />} />
-              <Route path="/arac-kiralama/checkout" element={<CarRentalCheckout />} />
-              <Route path="/arac-kiralama/sonuc" element={<CarRentalConfirmation />} />
-            </Route>
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
+        <YachtRentalProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route element={<Layout />}>
+                <Route path="/" element={<Index />} />
+                <Route path="/destinations" element={<Destinations />} />
+                <Route path="/tours" element={<Tours />} />
+                <Route path="/tours/:id" element={<TourDetail />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/transfer-sonuclar" element={<TransferResults />} />
+                <Route path="/arac-kiralama" element={<CarRentalList />} />
+                <Route path="/arac-kiralama/arac/:id" element={<CarRentalDetail />} />
+                <Route path="/arac-kiralama/checkout" element={<CarRentalCheckout />} />
+                <Route path="/arac-kiralama/sonuc" element={<CarRentalConfirmation />} />
+                <Route path="/yat-kiralama" element={<YachtList />} />
+                <Route path="/yat-kiralama/:id" element={<YachtDetail />} />
+              </Route>
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </BrowserRouter>
+        </YachtRentalProvider>
       </CarRentalProvider>
     </TooltipProvider>
   </QueryClientProvider>
