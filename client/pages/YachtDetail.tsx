@@ -42,6 +42,7 @@ export default function YachtDetail() {
         </div>
         <Dialog open={Boolean(imageOpen)} onOpenChange={(v) => !v && setImageOpen(null)}>
           <DialogContent className="p-0 max-w-3xl">
+            <DialogTitle className="sr-only">Görüntü Önizleme</DialogTitle>
             {imageOpen && <img src={imageOpen} className="w-full h-full object-cover" />}
           </DialogContent>
         </Dialog>
