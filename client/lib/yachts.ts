@@ -1,4 +1,10 @@
-export type YachtType = "Yat" | "Motoryat" | "Gulet" | "Sürat Teknesi" | "Katamaran" | "Yelkenli";
+export type YachtType =
+  | "Yat"
+  | "Motoryat"
+  | "Gulet"
+  | "Sürat Teknesi"
+  | "Katamaran"
+  | "Yelkenli";
 
 export interface YachtFeature {
   id: string;
@@ -41,7 +47,8 @@ export const YACHT_FEATURES: YachtFeature[] = [
   { id: "guneslenme", name: "Güneşlenme Alanı" },
 ];
 
-const img = (q: string) => `https://images.unsplash.com/${q}?q=80&w=1200&auto=format&fit=crop`;
+const img = (q: string) =>
+  `https://images.unsplash.com/${q}?q=80&w=1200&auto=format&fit=crop`;
 
 export const YACHTS: Yacht[] = [
   {
@@ -88,7 +95,11 @@ export const YACHTS: Yacht[] = [
     hourlyPriceFrom: 3200,
     dailyPriceFrom: 20000,
     features: ["kaptanli", "muzik", "guneslenme"],
-    images: [img("photo-1482192505345-5655af888cc4"), img("photo-1519671482749-fd09be7ccebf"), img("photo-1469474968028-56623f02e42e")],
+    images: [
+      img("photo-1482192505345-5655af888cc4"),
+      img("photo-1519671482749-fd09be7ccebf"),
+      img("photo-1469474968028-56623f02e42e"),
+    ],
     piers: ["Lara Marina"],
   },
   {
@@ -101,7 +112,11 @@ export const YACHTS: Yacht[] = [
     hourlyPriceFrom: 3200,
     dailyPriceFrom: 20000,
     features: ["kaptanli", "muzik", "guneslenme"],
-    images: [img("photo-1482192505345-5655af888cc4"), img("photo-1519671482749-fd09be7ccebf"), img("photo-1469474968028-56623f02e42e")],
+    images: [
+      img("photo-1482192505345-5655af888cc4"),
+      img("photo-1519671482749-fd09be7ccebf"),
+      img("photo-1469474968028-56623f02e42e"),
+    ],
     piers: ["Lara Marina"],
     lengthMeters: 16,
     cruiseCapacity: 10,
@@ -122,7 +137,11 @@ export const YACHTS: Yacht[] = [
     dailyPriceFrom: 16000,
     mealIncluded: true,
     features: ["yemekli", "wc", "muzik"],
-    images: [img("photo-1507525428034-b723cf961d3e"), img("photo-1500375592092-40eb2168fd21"), img("photo-1437623889155-075d40e2e59f")],
+    images: [
+      img("photo-1507525428034-b723cf961d3e"),
+      img("photo-1500375592092-40eb2168fd21"),
+      img("photo-1437623889155-075d40e2e59f"),
+    ],
     piers: ["Kemer Marina"],
   },
   {
@@ -135,7 +154,11 @@ export const YACHTS: Yacht[] = [
     hourlyPriceFrom: 3500,
     dailyPriceFrom: 22000,
     features: ["yemekli", "wc", "muzik", "guneslenme"],
-    images: [img("photo-1468413253725-0d5181091126"), img("photo-1504711434969-e33886168f5c"), img("photo-1506744038136-46273834b3fb")],
+    images: [
+      img("photo-1468413253725-0d5181091126"),
+      img("photo-1504711434969-e33886168f5c"),
+      img("photo-1506744038136-46273834b3fb"),
+    ],
     piers: ["Kaş Marina", "Limanağzı"],
   },
   {
@@ -148,7 +171,11 @@ export const YACHTS: Yacht[] = [
     hourlyPriceFrom: 5000,
     dailyPriceFrom: 30000,
     features: ["kaptanli", "klima", "wc"],
-    images: [img("photo-1505852679233-d9fd70aff56d"), img("photo-1519120944692-746b1f2c0f3b"), img("photo-1517957754645-708b3a98cc8b")],
+    images: [
+      img("photo-1505852679233-d9fd70aff56d"),
+      img("photo-1519120944692-746b1f2c0f3b"),
+      img("photo-1517957754645-708b3a98cc8b"),
+    ],
     piers: ["Setur Marina"],
   },
   {
@@ -161,7 +188,11 @@ export const YACHTS: Yacht[] = [
     hourlyPriceFrom: 1500,
     dailyPriceFrom: 9000,
     features: ["kaptanli"],
-    images: [img("photo-1483683804023-6ccdb62f86ef"), img("photo-1534082753658-1dcb40af0bda"), img("photo-1473186578172-c141e6798cf4")],
+    images: [
+      img("photo-1483683804023-6ccdb62f86ef"),
+      img("photo-1534082753658-1dcb40af0bda"),
+      img("photo-1473186578172-c141e6798cf4"),
+    ],
     piers: ["Çıralı Sahil"],
   },
   {
@@ -174,7 +205,11 @@ export const YACHTS: Yacht[] = [
     hourlyPriceFrom: 2200,
     dailyPriceFrom: 13000,
     features: ["wc"],
-    images: [img("photo-1501785888041-af3ef285b470"), img("photo-1504714146340-959ca07b6f74"), img("photo-1507525428034-b723cf961d3e")],
+    images: [
+      img("photo-1501785888041-af3ef285b470"),
+      img("photo-1504714146340-959ca07b6f74"),
+      img("photo-1507525428034-b723cf961d3e"),
+    ],
     piers: ["Kaş Marina"],
   },
   {
@@ -187,7 +222,11 @@ export const YACHTS: Yacht[] = [
     hourlyPriceFrom: 6000,
     dailyPriceFrom: 36000,
     features: ["kaptanli", "klima", "muzik", "wc"],
-    images: [img("photo-1526481280698-8fcc13fd9d0d"), img("photo-1504196606672-aef5c9cefc92"), img("photo-1500375592092-40eb2168fd21")],
+    images: [
+      img("photo-1526481280698-8fcc13fd9d0d"),
+      img("photo-1504196606672-aef5c9cefc92"),
+      img("photo-1500375592092-40eb2168fd21"),
+    ],
     piers: ["Bodrum Marina"],
   },
   {
@@ -200,7 +239,11 @@ export const YACHTS: Yacht[] = [
     hourlyPriceFrom: 4000,
     dailyPriceFrom: 24000,
     features: ["yemekli", "muzik", "guneslenme"],
-    images: [img("photo-1473172707857-f9e276582ab6"), img("photo-1459664018906-085c36f472af"), img("photo-1500375592092-40eb2168fd21")],
+    images: [
+      img("photo-1473172707857-f9e276582ab6"),
+      img("photo-1459664018906-085c36f472af"),
+      img("photo-1500375592092-40eb2168fd21"),
+    ],
     piers: ["Bodrum Marina"],
   },
   {
@@ -213,7 +256,11 @@ export const YACHTS: Yacht[] = [
     hourlyPriceFrom: 5200,
     dailyPriceFrom: 31000,
     features: ["kaptanli", "wc"],
-    images: [img("photo-1474073705359-5da2a8270c64"), img("photo-1470137430626-983a37b8ea46"), img("photo-1500375592092-40eb2168fd21")],
+    images: [
+      img("photo-1474073705359-5da2a8270c64"),
+      img("photo-1470137430626-983a37b8ea46"),
+      img("photo-1500375592092-40eb2168fd21"),
+    ],
     piers: ["Marmaris Marina"],
   },
   {
@@ -226,7 +273,11 @@ export const YACHTS: Yacht[] = [
     hourlyPriceFrom: 2600,
     dailyPriceFrom: 15000,
     features: ["wc", "guneslenme"],
-    images: [img("photo-1493558103817-58b2924bce98"), img("photo-1517957754645-708b3a98cc8b"), img("photo-1519120944692-746b1f2c0f3b")],
+    images: [
+      img("photo-1493558103817-58b2924bce98"),
+      img("photo-1517957754645-708b3a98cc8b"),
+      img("photo-1519120944692-746b1f2c0f3b"),
+    ],
     piers: ["Setur Marina"],
   },
   {
@@ -239,7 +290,11 @@ export const YACHTS: Yacht[] = [
     hourlyPriceFrom: 1400,
     dailyPriceFrom: 8000,
     features: ["kaptanli"],
-    images: [img("photo-1493558103817-58b2924bce98"), img("photo-1470137430626-983a37b8ea46"), img("photo-1459664018906-085c36f472af")],
+    images: [
+      img("photo-1493558103817-58b2924bce98"),
+      img("photo-1470137430626-983a37b8ea46"),
+      img("photo-1459664018906-085c36f472af"),
+    ],
     piers: ["Gümbet"],
   },
   {
@@ -252,7 +307,11 @@ export const YACHTS: Yacht[] = [
     hourlyPriceFrom: 4800,
     dailyPriceFrom: 29000,
     features: ["kaptanli", "klima", "wc"],
-    images: [img("photo-1519677100203-a0e668c92439"), img("photo-1517957754645-708b3a98cc8b"), img("photo-1504714146340-959ca07b6f74")],
+    images: [
+      img("photo-1519677100203-a0e668c92439"),
+      img("photo-1517957754645-708b3a98cc8b"),
+      img("photo-1504714146340-959ca07b6f74"),
+    ],
     piers: ["Çeşme Marina"],
   },
 ];

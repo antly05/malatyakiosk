@@ -41,11 +41,20 @@ export default function YachtFilterSidebar({
             className="text-xs text-primary underline"
             onClick={() =>
               onChange({
-                types: { Yat: false, Motoryat: false, Gulet: false, "Sürat Teknesi": false, Katamaran: false, Yelkenli: false },
+                types: {
+                  Yat: false,
+                  Motoryat: false,
+                  Gulet: false,
+                  "Sürat Teknesi": false,
+                  Katamaran: false,
+                  Yelkenli: false,
+                },
                 price: [0, 100000],
                 marinas: Object.fromEntries(marinaList.map((m) => [m, false])),
                 minCapacity: 0,
-                features: Object.fromEntries(YACHT_FEATURES.map((f) => [f.id, false])),
+                features: Object.fromEntries(
+                  YACHT_FEATURES.map((f) => [f.id, false]),
+                ),
               })
             }
           >
@@ -80,7 +89,9 @@ export default function YachtFilterSidebar({
         <Separator className="my-3" />
 
         <section>
-          <h4 className="text-sm font-medium">Fiyat Aralığı ({mode === "hourly" ? "Saatlik" : "Günlük"})</h4>
+          <h4 className="text-sm font-medium">
+            Fiyat Aralığı ({mode === "hourly" ? "Saatlik" : "Günlük"})
+          </h4>
           <div className="mt-3">
             <Slider
               value={[filters.price[0], filters.price[1]]}
@@ -105,7 +116,11 @@ export default function YachtFilterSidebar({
               <label key={m} className="flex items-center gap-2 text-sm">
                 <Checkbox
                   checked={filters.marinas[m] || false}
-                  onCheckedChange={(v) => onChange({ marinas: { ...filters.marinas, [m]: Boolean(v) } })}
+                  onCheckedChange={(v) =>
+                    onChange({
+                      marinas: { ...filters.marinas, [m]: Boolean(v) },
+                    })
+                  }
                 />
                 <span>{m}</span>
               </label>
@@ -117,7 +132,13 @@ export default function YachtFilterSidebar({
 
         <section>
           <h4 className="text-sm font-medium mb-2">Kapasite (min)</h4>
-          <Slider value={[filters.minCapacity]} min={0} max={30} step={1} onValueChange={([v]) => onChange({ minCapacity: v })} />
+          <Slider
+            value={[filters.minCapacity]}
+            min={0}
+            max={30}
+            step={1}
+            onValueChange={([v]) => onChange({ minCapacity: v })}
+          />
           <div className="mt-2 text-xs">{filters.minCapacity} kişi</div>
         </section>
 
@@ -130,7 +151,11 @@ export default function YachtFilterSidebar({
               <label key={f.id} className="flex items-center gap-2 text-sm">
                 <Checkbox
                   checked={filters.features[f.id] || false}
-                  onCheckedChange={(v) => onChange({ features: { ...filters.features, [f.id]: Boolean(v) } })}
+                  onCheckedChange={(v) =>
+                    onChange({
+                      features: { ...filters.features, [f.id]: Boolean(v) },
+                    })
+                  }
                 />
                 <span>{f.name}</span>
               </label>

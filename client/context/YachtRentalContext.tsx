@@ -1,6 +1,11 @@
 import { createContext, useContext, useMemo, useState } from "react";
 import type { Yacht } from "@/lib/yachts";
-import { YACHTS, MENU_OPTIONS, EXTRA_SERVICES_YACHT, ENTERTAINMENT_PACKAGES } from "@/lib/yachts";
+import {
+  YACHTS,
+  MENU_OPTIONS,
+  EXTRA_SERVICES_YACHT,
+  ENTERTAINMENT_PACKAGES,
+} from "@/lib/yachts";
 
 export type RentMode = "hourly" | "daily";
 
@@ -12,7 +17,9 @@ export interface YachtSearch {
   hours?: number;
 }
 
-export interface QtyMap { [id: string]: number }
+export interface QtyMap {
+  [id: string]: number;
+}
 
 interface State {
   search?: YachtSearch;
@@ -32,13 +39,24 @@ interface Ctx extends State {
 
 const CtxImpl = createContext<Ctx | undefined>(undefined);
 
-export function YachtRentalProvider({ children }: { children: React.ReactNode }) {
+export function YachtRentalProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const [state, setState] = useState<State>({ quantities: {}, passengers: 2 });
 
-  const setSearch: Ctx["setSearch"] = (s) => setState((p) => ({ ...p, search: s }));
-  const selectYacht: Ctx["selectYacht"] = (id) => setState((p) => ({ ...p, yacht: YACHTS.find((y) => y.id === id) }));
-  const setPassengers: Ctx["setPassengers"] = (n) => setState((p) => ({ ...p, passengers: Math.max(1, n) }));
-  const setQty: Ctx["setQty"] = (id, qty) => setState((p) => ({ ...p, quantities: { ...p.quantities, [id]: Math.max(0, qty) } }));
+  const setSearch: Ctx["setSearch"] = (s) =>
+    setState((p) => ({ ...p, search: s }));
+  const selectYacht: Ctx["selectYacht"] = (id) =>
+    setState((p) => ({ ...p, yacht: YACHTS.find((y) => y.id === id) }));
+  const setPassengers: Ctx["setPassengers"] = (n) =>
+    setState((p) => ({ ...p, passengers: Math.max(1, n) }));
+  const setQty: Ctx["setQty"] = (id, qty) =>
+    setState((p) => ({
+      ...p,
+      quantities: { ...p.quantities, [id]: Math.max(0, qty) },
+    }));
   const clearExtras = () => setState((p) => ({ ...p, quantities: {} }));
 
   const totals = useMemo(() => {
@@ -49,7 +67,11 @@ export function YachtRentalProvider({ children }: { children: React.ReactNode })
         : state.yacht.dailyPriceFrom * (state.search.days || 1);
     })();
 
-    const all = [...MENU_OPTIONS, ...EXTRA_SERVICES_YACHT, ...ENTERTAINMENT_PACKAGES];
+    const all = [
+      ...MENU_OPTIONS,
+      ...EXTRA_SERVICES_YACHT,
+      ...ENTERTAINMENT_PACKAGES,
+    ];
     const extras = Object.entries(state.quantities).reduce((sum, [id, qty]) => {
       const item = all.find((i) => i.id === id);
       return sum + (item ? item.price * qty : 0);
@@ -72,6 +94,7 @@ export function YachtRentalProvider({ children }: { children: React.ReactNode })
 
 export function useYachtRental() {
   const ctx = useContext(CtxImpl);
-  if (!ctx) throw new Error("useYachtRental must be used within YachtRentalProvider");
+  if (!ctx)
+    throw new Error("useYachtRental must be used within YachtRentalProvider");
   return ctx;
 }

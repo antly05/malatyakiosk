@@ -42,11 +42,23 @@ const App = () => (
                 <Route path="/tours/:id" element={<TourDetail />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/contact" element={<Contact />} />
-                <Route path="/transfer-sonuclar" element={<TransferResults />} />
+                <Route
+                  path="/transfer-sonuclar"
+                  element={<TransferResults />}
+                />
                 <Route path="/arac-kiralama" element={<CarRentalList />} />
-                <Route path="/arac-kiralama/arac/:id" element={<CarRentalDetail />} />
-                <Route path="/arac-kiralama/checkout" element={<CarRentalCheckout />} />
-                <Route path="/arac-kiralama/sonuc" element={<CarRentalConfirmation />} />
+                <Route
+                  path="/arac-kiralama/arac/:id"
+                  element={<CarRentalDetail />}
+                />
+                <Route
+                  path="/arac-kiralama/checkout"
+                  element={<CarRentalCheckout />}
+                />
+                <Route
+                  path="/arac-kiralama/sonuc"
+                  element={<CarRentalConfirmation />}
+                />
                 <Route path="/yat-kiralama" element={<YachtList />} />
                 <Route path="/yat-kiralama/:id" element={<YachtDetail />} />
               </Route>
