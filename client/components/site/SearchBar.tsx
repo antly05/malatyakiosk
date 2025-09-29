@@ -2,6 +2,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { FormEvent, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Checkbox } from "@/components/ui/checkbox";
 
 export default function SearchBar() {
   const navigate = useNavigate();
@@ -102,42 +103,7 @@ export default function SearchBar() {
             </TabsContent>
 
             <TabsContent value="yat">
-              <form className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                <div className="lg:col-span-2">
-                  <label className="block text-xs font-semibold text-slate-700">
-                    Bölge
-                  </label>
-                  <input
-                    className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                    placeholder="Antalya / Bodrum / Marmaris"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700">
-                    Kalkış Tarihi
-                  </label>
-                  <input
-                    type="date"
-                    className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700">
-                    Süre (gün)
-                  </label>
-                  <input
-                    type="number"
-                    min={1}
-                    defaultValue={1}
-                    className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                  />
-                </div>
-                <div className="flex items-end">
-                  <button className="btn btn-primary h-11 w-full" type="submit">
-                    Ara
-                  </button>
-                </div>
-              </form>
+              <YatForm />
             </TabsContent>
 
             <TabsContent value="cruise">
@@ -244,40 +210,7 @@ export default function SearchBar() {
             </TabsContent>
 
             <TabsContent value="arac">
-              <form className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                <div className="lg:col-span-2">
-                  <label className="block text-xs font-semibold text-slate-700">
-                    Lokasyon
-                  </label>
-                  <input
-                    className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                    placeholder="Şehir / Ofis"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700">
-                    Alış Tarihi
-                  </label>
-                  <input
-                    type="datetime-local"
-                    className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700">
-                    Teslim Tarihi
-                  </label>
-                  <input
-                    type="datetime-local"
-                    className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
-                  />
-                </div>
-                <div className="flex items-end">
-                  <button className="btn btn-primary h-11 w-full" type="submit">
-                    Ara
-                  </button>
-                </div>
-              </form>
+              <AracForm />
             </TabsContent>
 
             <TabsContent value="otel">
@@ -451,5 +384,213 @@ export default function SearchBar() {
         </div>
       </div>
     </div>
+  );
+}
+
+function AracForm() {
+  const navigate = useNavigate();
+  const [dropDifferent, setDropDifferent] = useState(false);
+  const pickupRef = useRef<HTMLInputElement>(null);
+  const dropoffRef = useRef<HTMLInputElement>(null);
+  const pickupAtRef = useRef<HTMLInputElement>(null);
+  const returnAtRef = useRef<HTMLInputElement>(null);
+
+  return (
+    <form
+      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const pickup = pickupRef.current?.value?.trim() || "";
+        if (!pickup) return;
+        const dropoff = dropDifferent
+          ? dropoffRef.current?.value?.trim() || ""
+          : "";
+        const pickupAt =
+          pickupAtRef.current?.value || new Date().toISOString().slice(0, 16);
+        const returnAt =
+          returnAtRef.current?.value ||
+          new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 16);
+        const params = new URLSearchParams({ pickup, pickupAt, returnAt });
+        if (dropDifferent && dropoff) params.set("dropoff", dropoff);
+        navigate(`/arac-kiralama?${params.toString()}`);
+      }}
+    >
+      <div className="lg:col-span-2">
+        <label className="block text-xs font-semibold text-slate-700">
+          Alınış Lokasyonu
+        </label>
+        <input
+          ref={pickupRef}
+          className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          placeholder="Şehir / Ofis"
+          required
+        />
+        <label className="mt-2 flex items-center gap-2 text-xs text-slate-700">
+          <Checkbox
+            checked={dropDifferent}
+            onCheckedChange={(v) => setDropDifferent(Boolean(v))}
+          />
+          Farklı yerde bırakmak istiyorum
+        </label>
+      </div>
+
+      {dropDifferent && (
+        <div className="lg:col-span-2">
+          <label className="block text-xs font-semibold text-slate-700">
+            Bırakılış Lokasyonu
+          </label>
+          <input
+            ref={dropoffRef}
+            className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            placeholder="Şehir / Ofis"
+            required
+          />
+        </div>
+      )}
+
+      <div>
+        <label className="block text-xs font-semibold text-slate-700">
+          Alış Tarihi
+        </label>
+        <input
+          ref={pickupAtRef}
+          type="datetime-local"
+          className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          defaultValue={new Date().toISOString().slice(0, 16)}
+        />
+      </div>
+      <div>
+        <label className="block text-xs font-semibold text-slate-700">
+          Teslim Tarihi
+        </label>
+        <input
+          ref={returnAtRef}
+          type="datetime-local"
+          className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          defaultValue={new Date(Date.now() + 24 * 60 * 60 * 1000)
+            .toISOString()
+            .slice(0, 16)}
+        />
+      </div>
+      <div className="flex items-end">
+        <button className="btn btn-primary h-11 w-full" type="submit">
+          Ara
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function YatForm() {
+  const navigate = useNavigate();
+  const [mode, setMode] = useState<"hourly" | "daily">("hourly");
+  const regionRef = useRef<HTMLInputElement>(null);
+  const dateRef = useRef<HTMLInputElement>(null);
+  const daysRef = useRef<HTMLInputElement>(null);
+  const hoursRef = useRef<HTMLInputElement>(null);
+
+  return (
+    <form
+      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const region = regionRef.current?.value?.trim() || "";
+        const params = new URLSearchParams({ mode, region });
+        if (mode === "hourly") {
+          params.set(
+            "hours",
+            String(Math.max(1, Number(hoursRef.current?.value || 2))),
+          );
+        } else {
+          const d =
+            dateRef.current?.value || new Date().toISOString().slice(0, 10);
+          params.set("date", d);
+          params.set(
+            "days",
+            String(Math.max(1, Number(daysRef.current?.value || 1))),
+          );
+        }
+        navigate(`/yat-kiralama?${params.toString()}`);
+      }}
+    >
+      <div className="lg:col-span-2">
+        <div className="flex gap-3 text-sm mb-2">
+          <label className="flex items-center gap-2">
+            <input
+              type="radio"
+              name="ymode"
+              value="hourly"
+              checked={mode === "hourly"}
+              onChange={() => setMode("hourly")}
+            />{" "}
+            Saatlik Kiralama
+          </label>
+          <label className="flex items-center gap-2">
+            <input
+              type="radio"
+              name="ymode"
+              value="daily"
+              checked={mode === "daily"}
+              onChange={() => setMode("daily")}
+            />{" "}
+            Günlük Kiralama
+          </label>
+        </div>
+        <label className="block text-xs font-semibold text-slate-700">
+          Bölge
+        </label>
+        <input
+          ref={regionRef}
+          className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          placeholder="Antalya / Bodrum / Marmaris"
+        />
+      </div>
+
+      {mode === "hourly" ? (
+        <div className="lg:col-span-2">
+          <label className="block text-xs font-semibold text-slate-700">
+            Süre (saat)
+          </label>
+          <input
+            ref={hoursRef}
+            type="number"
+            min={1}
+            defaultValue={2}
+            className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+          />
+        </div>
+      ) : (
+        <>
+          <div>
+            <label className="block text-xs font-semibold text-slate-700">
+              Tarih
+            </label>
+            <input
+              ref={dateRef}
+              type="date"
+              className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-slate-700">
+              Gün (adet)
+            </label>
+            <input
+              ref={daysRef}
+              type="number"
+              min={1}
+              defaultValue={1}
+              className="mt-2 h-11 w-full rounded-md border px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </div>
+        </>
+      )}
+
+      <div className="flex items-end">
+        <button className="btn btn-primary h-11 w-full" type="submit">
+          Ara
+        </button>
+      </div>
+    </form>
   );
 }
