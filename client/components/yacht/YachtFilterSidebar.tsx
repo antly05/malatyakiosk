@@ -2,11 +2,11 @@ import { Slider } from "@/components/ui/slider";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { YACHT_FEATURES, YachtType, YACHTS } from "@/lib/yachts";
-import { Anchor, Boat, Sailboat, ShipWheel, Waves, Wind } from "lucide-react";
+import { Anchor, Sailboat, Ship, Waves, Wind, LifeBuoy } from "lucide-react";
 
 const typeIcons: Record<YachtType, React.ComponentType<any>> = {
-  Yat: ShipWheel,
-  Motoryat: Boat,
+  Yat: Ship,
+  Motoryat: Ship,
   Gulet: Anchor,
   "Sürat Teknesi": Waves,
   Katamaran: Sailboat,
