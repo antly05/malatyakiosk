@@ -19,6 +19,17 @@ export interface Yacht {
   images: string[];
   video?: string; // youtube/vimeo/embed url
   piers: string[]; // çıkış iskeleleri
+  lengthMeters?: number;
+  cruiseCapacity?: number;
+  mealCapacity?: number;
+  supplier?: string;
+  rating?: number; // 0..5
+  ratingCount?: number;
+  coords?: { lat: number; lng: number };
+  usageTerms?: string[];
+  offeredFacilities?: string[];
+  boatSpecs?: string[];
+  safety?: string[];
 }
 
 export const YACHT_FEATURES: YachtFeature[] = [
@@ -51,6 +62,21 @@ export const YACHTS: Yacht[] = [
     ],
     video: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     piers: ["Antalya Marina", "Liman Mah. İskele"],
+    lengthMeters: 18,
+    cruiseCapacity: 10,
+    mealCapacity: 8,
+    supplier: "Ege SeaYachts",
+    rating: 4.8,
+    ratingCount: 42,
+    coords: { lat: 36.881, lng: 30.675 },
+    usageTerms: [
+      "Kaptan ve yakıt dahildir",
+      "Dış yiyecek/içecek kabul edilir",
+      "Maks. hızda seyir yapılmaz",
+    ],
+    offeredFacilities: ["Müzik Sistemi", "WC", "Güneşlenme Alanı"],
+    boatSpecs: ["Radar", "GPS", "Buzdolabı"],
+    safety: ["Can Yeleği", "Yangın Söndürücü", "İlkyardım"],
   },
   {
     id: "my-antalya-2",
@@ -64,6 +90,26 @@ export const YACHTS: Yacht[] = [
     features: ["kaptanli", "muzik", "guneslenme"],
     images: [img("photo-1482192505345-5655af888cc4"), img("photo-1519671482749-fd09be7ccebf"), img("photo-1469474968028-56623f02e42e")],
     piers: ["Lara Marina"],
+  },
+  {
+    id: "my-antalya-2",
+    name: "M/Y Lara",
+    type: "Yat",
+    capacity: 10,
+    location: "Antalya",
+    marina: "Lara Marina",
+    hourlyPriceFrom: 3200,
+    dailyPriceFrom: 20000,
+    features: ["kaptanli", "muzik", "guneslenme"],
+    images: [img("photo-1482192505345-5655af888cc4"), img("photo-1519671482749-fd09be7ccebf"), img("photo-1469474968028-56623f02e42e")],
+    piers: ["Lara Marina"],
+    lengthMeters: 16,
+    cruiseCapacity: 10,
+    mealCapacity: 8,
+    supplier: "Lara Yachting",
+    rating: 4.6,
+    ratingCount: 28,
+    coords: { lat: 36.856, lng: 30.887 },
   },
   {
     id: "gulet-kemer-1",
